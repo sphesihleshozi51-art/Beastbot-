@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Zulu Beast Platform</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #0d0c0c;
+        color: white;
+    }
+    .header {
+        background: linear-gradient(90deg, #000, #442200);
+        padding: 20px;
+        text-align: center;
+        font-size: 26px;
+        font-weight: bold;
+        letter-spacing: 2px;
+        border-bottom: 2px solid #f0b400;
+    }
+    .zulu-pattern {
+        width: 100%;
+        height: 8px;
+        background: repeating-linear-gradient(
+            45deg,
+            #f0b400,
+            #f0b400 10px,
+            #000000 10px,
+            #000000 20px
+        );
+    }
+    .container {
+        padding: 20px;
+    }
+    .section-title {
+        font-size: 22px;
+        margin-top: 25px;
+        color: #f0b400;
+        text-transform: uppercase;
+    }
+    .card {
+        background: #1a1a1a;
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 10px;
+        border: 1px solid #333;
+    }
+    .bot-box {
+        background: #121212;
+        border-left: 5px solid #f0b400;
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 10px;
+    }
+    .btn {
+        display: block;
+        margin-top: 15px;
+        padding: 12px;
+        background: #f0b400;
+        color: black;
+        text-align: center;
+        border-radius: 6px;
+        font-weight: bold;
+        text-decoration: none;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="header">Zulu Beast Platform</div>
+<div class="zulu-pattern"></div>
+
+<div class="container">
+
+    <h2 class="section-title">Welcome</h2>
+    <div class="card">
+        This is your free access platform.  
+        Learn skills, use BeastBot, and contact the creator directly.
+    </div>
+
+    <h2 class="section-title">BeastBot (Free Access)</h2>
+    <div class="bot-box" id="bot-output">
+        🔍 Waiting for your request…
+    </div>
+
+    <div class="card">
+        <label style="color:#f0b400;">Ask BeastBot anything:</label><br>
+        <input id="botInput" type="text" placeholder="Example: What is EUR/USD doing?" 
+            style="width:100%; padding:10px; margin-top:8px; border-radius:5px; border:none;">
+        <button onclick="runBot()" class="btn">Ask BeastBot</button>
+    </div>
+
+    <h2 class="section-title">Contact Support</h2>
+    <a href="https://wa.me/27698801629" class="btn">Chat on WhatsApp</a>
+
+</div>
+
+<script>
+function runBot() {
+    const input = document.getElementById("botInput").value;
+    const box = document.getElementById("bot-output");
+
+    if (!input) {
+        box.innerHTML = "⚠️ Please type something.";
+        return;
+    }
+
+    // Fake bot response (safe)
+    const replies = [
+        "📊 BeastBot says: The market is moving sideways, be patient.",
+        "🔎 BeastBot says: Trend unclear, wait for direction.",
+        "⚠️ BeastBot says: Avoid rushing, analyze carefully.",
+        "📈 BeastBot says: Possible upward momentum forming.",
+        "📉 BeastBot says: Possible downward pressure incoming."
+    ];
+
+    const reply = replies[Math.floor(Math.random() * replies.length)];
+
+    box.innerHTML = reply + "<br><small style='color:#888;'>Educational use only</small>";
+}
+</script>
+
+</body>
+</html>
